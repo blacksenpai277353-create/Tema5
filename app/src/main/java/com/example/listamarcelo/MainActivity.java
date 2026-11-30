@@ -1,6 +1,7 @@
 package com.example.listamarcelo;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +12,13 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
@@ -26,20 +34,35 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        ArrayList<PokemonLegendario> pokemons = new ArrayList<>();
-        pokemons.add(new PokemonLegendario("Dialga", "Acero/Dragón - Sinnoh", R.drawable.dialga));
-        pokemons.add(new PokemonLegendario("Palkia", "Agua/Dragón - Sinnoh", R.drawable.palkia));
-        pokemons.add(new PokemonLegendario("Rayquaza", "Dragón/Volador - Hoenn", R.drawable.raiquaza));
-        pokemons.add(new PokemonLegendario("Reshiram", "Dragón/Fuego - Teselia", R.drawable.reshiram));
-        pokemons.add(new PokemonLegendario("Zekrom", "Dragón/Eléctrico - Teselia", R.drawable.zekrom));
-        pokemons.add(new PokemonLegendario("Giratina", "Dragón/Fantasma - Sinnoh", R.drawable.giratina));
-        pokemons.add(new PokemonLegendario("Lugia", "Volador/Psiquico - Johto", R.drawable.lugia));
-        pokemons.add(new PokemonLegendario("Ho-oh", "Volador/Fuego - Johto", R.drawable.hooh));
+        ArrayList<PokemonLegendario> pokemons = cargarPokemonsDesdeJson();
 
         RecyclerView rvLista = findViewById(R.id.rvLista);
         rvLista.setLayoutManager(new LinearLayoutManager(this));
         rvLista.addItemDecoration(
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         rvLista.setAdapter(new AdaptadorPokemons(pokemons));
+    }
+
+    private ArrayList<PokemonLegendario> cargarPokemonsDesdeJson() {
+        ArrayList<PokemonLegendario> lista = new ArrayList<>();
+        try (InputStream is = getResources().openRawResource(R.raw.datos);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+            JSONArray jsonArray = new JSONArray(sb.toString());
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject obj = jsonArray.getJSONObject(i);
+                String nombre = obj.getString("nombre");
+                String descripcion = obj.getString("descripcion");
+                String imagen = obj.getString("imagen");
+                lista.add(new PokemonLegendario(nombre, descripcion, imagen));
+            }
+        } catch (Exception e) {
+            Log.e("MainActivity", "Error al cargar datos.json", e);
+        }
+        return lista;
     }
 }

@@ -10,6 +10,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.ArrayList;
 
 public class AdaptadorPokemons extends RecyclerView.Adapter<AdaptadorPokemons.ViewHolder> {
@@ -45,8 +47,10 @@ public class AdaptadorPokemons extends RecyclerView.Adapter<AdaptadorPokemons.Vi
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         PokemonLegendario pokemon = pokemons.get(position);
         holder.tvTitulo.setText(pokemon.getNombre());
-        holder.tvSubtitulo.setText(pokemon.getTipo());
-        holder.ivImagen.setImageResource(pokemon.getImagen());
+        holder.tvSubtitulo.setText(pokemon.getDescripcion());
+          Glide.with(holder.itemView.getContext())
+                .load(pokemon.getImagen())
+                .into(holder.ivImagen);
 
         holder.itemView.setOnClickListener(v ->
                 Toast.makeText(v.getContext(),

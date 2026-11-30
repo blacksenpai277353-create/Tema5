@@ -2,13 +2,13 @@ package com.example.listamarcelo;
 
 public class PokemonLegendario {
 
-    private String nombre;
-    private String tipo;
-    private int imagen;
+    private final String nombre;
+    private final String descripcion;
+    private final String imagen;
 
-    public PokemonLegendario(String nombre, String tipo, int imagen) {
+    public PokemonLegendario(String nombre, String descripcion, String imagen) {
         this.nombre = nombre;
-        this.tipo = tipo;
+        this.descripcion = descripcion;
         this.imagen = imagen;
     }
 
@@ -16,11 +16,11 @@ public class PokemonLegendario {
         return nombre;
     }
 
-    public String getTipo() {
-        return tipo;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public int getImagen() {
+    public String getImagen() {
         return imagen;
     }
 }
