@@ -7,7 +7,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 try {
     $bd = new ConexionBD();
-    $consulta = $bd->getConexion()->query('SELECT id, nombre, descripcion, imagen FROM pokemon ORDER BY id');
+    $consulta = $bd->getConexion()->query('SELECT id, titulo, anio, imagen FROM peliculas ORDER BY id');
     $filas = $consulta->fetchAll();
     echo json_encode($filas, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 } catch (PDOException $e) {
